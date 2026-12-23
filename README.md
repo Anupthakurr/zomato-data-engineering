@@ -1,50 +1,88 @@
-# Zomato Exploratory Data Analysis (EDA) Project
+# Zomato Exploratory Data Analysis (EDA)
 
-## Project Overview
-This project explores a Zomato restaurant dataset using Python to understand restaurant categories, customer votes, ratings, online ordering, table booking, and approximate dining costs.
+![Python](https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-Data%20Analysis-150458?logo=pandas&logoColor=white)
+![Matplotlib](https://img.shields.io/badge/Matplotlib-Visualization-11557C)
+![Seaborn](https://img.shields.io/badge/Seaborn-Statistical%20Plots-4C72B0)
+![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white)
 
-The analysis uses Pandas for data preparation and summarization, and Matplotlib and Seaborn for visualizing patterns and insights.
+## Overview
 
-## Objectives
-- Understand the dataset structure and summary statistics.
-- Clean and prepare restaurant ratings and column names.
-- Identify missing values and duplicate records.
-- Compare restaurant categories based on votes, ratings, restaurant counts, and estimated costs.
-- Explore the relationship between ratings, customer votes, and online ordering.
+Exploratory Data Analysis (EDA) of a Zomato restaurant dataset using Python to examine restaurant categories, customer ratings, voting patterns, online ordering, table booking availability, and approximate dining costs for two people.
 
-## Tools & Technologies
-- Python
-- Jupyter Notebook
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
+---
+
+## Repository Structure
+
+| File | Description |
+|---|---|
+| [`zomato_EDA_project.ipynb`](./zomato_EDA_project.ipynb) | Jupyter Notebook containing data cleaning, exploratory queries, and visualizations |
+| [`zomato_data.csv`](./zomato_data.csv) | Supplied restaurant dataset (`148` records, `7` columns) |
+| [`Zomato_EDA_Project_Report.pdf`](./Zomato_EDA_Project_Report.pdf) | Formatted PDF report documenting objectives, findings, and charts |
+| [`PPT.pptx`](./PPT.pptx) | Presentation deck summarizing workflow, business questions, and insights |
+| [`README.md`](./README.md) | Project documentation |
+
+---
+
+## Tech Stack
+
+- **Language:** Python
+- **Environment:** Jupyter Notebook
+- **Data Manipulation:** Pandas, NumPy
+- **Visualization:** Matplotlib, Seaborn
+
+---
 
 ## Dataset
-The project uses a supplied CSV dataset containing **148 restaurant records and 7 columns**.
+
+The supplied CSV ([`zomato_data.csv`](./zomato_data.csv)) contains **148 restaurant records** across **7 columns**:
 
 | Column | Description |
 |---|---|
-| Restaurant Name | Restaurant name |
-| Online_Order | Online ordering availability |
-| Book_Table | Table booking availability |
-| Rate | Restaurant rating |
-| Votes | Number of customer votes |
-| Approx_Cost(For Two People) | Approximate cost for two people |
-| Listed_In(Type) | Restaurant category |
+| `Restaurant Name` | Name of the restaurant |
+| `Online_Order` | Whether online ordering is available (`Yes` / `No`) |
+| `Book_Table` | Whether table booking is available (`Yes` / `No`) |
+| `Rate` | Customer rating formatted as `<score>/5` (e.g., `4.1/5`) |
+| `Votes` | Total number of customer votes |
+| `Approx_Cost(For Two People)` | Approximate cost for two diners |
+| `Listed_In(Type)` | Restaurant category (`Dining`, `Cafes`, `other`, `Buffet`) |
 
-## Data Cleaning
-The following data preparation steps were performed:
+---
 
-- Converted restaurant ratings from text format (e.g., `4.1/5`) into numeric values.
-- Standardized column names to lowercase.
-- Renamed the approximate cost column to `approx_cost`.
-- Checked for missing values and duplicate records.
+## Getting Started
 
-**Data quality results:** No missing values or fully duplicated rows were found.
+1. **Clone the repository**
 
-## Exploratory Data Analysis
-The project investigates the following questions:
+   ```bash
+   git clone https://github.com/Anupthakurr/zomato-data-engineering.git
+   cd zomato-data-engineering
+   ```
+
+2. **Install dependencies**
+
+   ```bash
+   pip install pandas numpy matplotlib seaborn jupyter
+   ```
+
+3. **Run the notebook**
+
+   ```bash
+   jupyter notebook zomato_EDA_project.ipynb
+   ```
+
+> **Note:** [`zomato_data.csv`](./zomato_data.csv) stores headers in mixed case (e.g., `Rate`, `Listed_In(Type)`), while cells in [`zomato_EDA_project.ipynb`](./zomato_EDA_project.ipynb) reference lowercase column names (e.g., `rate`, `listed_in(type)`). Standardize headers after loading (`df.columns = df.columns.str.lower()`) when executing the notebook end-to-end.
+
+---
+
+## Data Cleaning & Preparation
+
+- Parsed `Rate` values from `X/5` text strings into numeric `float` values.
+- Standardized column names to lowercase and simplified the approximate cost column (`approx_cost`) for analysis.
+- Checked for missing values and fully duplicated rows (**0 missing values** and **0 exact duplicate rows** found).
+
+---
+
+## Exploratory Questions
 
 1. How many customer votes has each restaurant type received?
 2. How many restaurants offer table booking?
@@ -57,26 +95,37 @@ The project investigates the following questions:
 9. Do restaurants offering online ordering have higher ratings?
 10. Which restaurant types have more records without online ordering?
 
+---
+
 ## Key Findings
-- **Most common restaurant type:** Dining, accounting for 110 records (74.3%).
-- **Highest total votes:** Dining restaurants, with 20,363 votes.
-- **Table booking:** Available in 8 records (5.4%); unavailable in 140 records (94.6%).
-- **Most voted restaurant:** Empire Restaurant, with 4,884 votes, followed by Meghana Foods with 4,401 votes.
-- **Rating and votes:** Moderate positive correlation of approximately 0.49.
-- **Highest average rating:** Other category, with approximately 3.91 out of 5.
-- **Overall rating:** Mean of 3.63, median of 3.7, and mode of 3.8.
-- **Highest average cost for two:** Buffet, at approximately 671.43.
-- **Online ordering:** Restaurants offering online ordering have an average rating of 3.86, compared with 3.49 for those without it.
-- **Dining without online ordering:** 77 records are marked No.
 
-## Conclusion
-The analysis identifies Dining as the most common restaurant category and the category with the highest total customer votes. Buffet restaurants have the highest average approximate cost for two people, while the Other category has the highest average rating.
+### Category Breakdown
 
-Table booking is uncommon in the dataset, and restaurants offering online ordering have higher average ratings in this sample.
+| Category | Restaurants | Share | Total Votes | Avg Rating | Avg Cost (For Two) | Online Order (`Yes` / `No`) |
+|---|---:|---:|---:|---:|---:|---:|
+| Dining | 110 | 74.3% | 20,363 | 3.57 | 357.27 | 33 / 77 |
+| Cafes | 23 | 15.5% | 6,434 | 3.77 | 545.65 | 15 / 8 |
+| other | 8 | 5.4% | 9,367 | 3.91 | 668.75 | 6 / 2 |
+| Buffet | 7 | 4.7% | 3,028 | 3.84 | 671.43 | 4 / 3 |
 
-These findings describe the 148 supplied restaurant records and should not be generalized to all Zomato restaurants.
+### Highlights
+
+- **Dominant category:** `Dining` makes up **74.3%** (`110` of `148`) of the dataset and accounts for the highest total votes (`20,363`).
+- **Table booking:** Available at only **8** restaurants (`5.4%`), compared with **140** (`94.6%`) without table booking.
+- **Most voted listings:** `Empire Restaurant` (`4,884` votes), `Meghana Foods` (`4,401` votes), `Onesta` (`2,556` votes across two records), and `Kabab Magic` (`1,720` votes).
+- **Ratings & votes:** Overall ratings have a **mean of `3.63`**, **median of `3.7`**, and **mode of `3.8`**, showing a moderate positive correlation (`~0.49`) between rating and vote count.
+- **Cost & category ratings:** `Buffet` has the highest average cost for two (`671.43`), whereas the `other` category holds the highest average rating (`3.91`).
+- **Online ordering impact:** Restaurants offering online ordering (`58` records) average **`3.86`** in rating, compared with **`3.49`** for those without it (`90` records). `Dining` has the largest share without online ordering (`77` records marked `No`).
 
 ---
 
-# Author
-Anup Kumar Thakur
+## Scope & Limitations
+
+These findings reflect only the **148 restaurant records** provided in [`zomato_data.csv`](./zomato_data.csv) and should not be generalized to all Zomato listings.
+
+---
+
+## Author
+
+**Anup Kumar Thakur**  
+GitHub: [@Anupthakurr](https://github.com/Anupthakurr)
